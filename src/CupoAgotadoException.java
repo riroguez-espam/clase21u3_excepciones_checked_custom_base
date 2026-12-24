@@ -5,15 +5,10 @@ public class CupoAgotadoException extends Exception {
     private final String curso;
     private final int cuposDisponibles;
 
-    /**
-     * Construye una nueva excepcion de cupo agotado con el detalle del curso.
-     *
-     * @param mensaje Mensaje descriptivo del error.
-     * @param curso Nombre o codigo del curso sin cupos.
-     * @param cuposDisponibles Cantidad de cupos disponibles al momento de la inscripcion.
-     */
+    // todo 1: guarda curso y cupos disponibles y formatea el detalle de la excepcion
     public CupoAgotadoException(String mensaje, String curso, int cuposDisponibles) {
         super(mensaje);
+        // Almacena el curso y los cupos restantes para exponerlos al capturar la excepcion
         this.curso = curso;
         this.cuposDisponibles = cuposDisponibles;
     }
@@ -26,12 +21,8 @@ public class CupoAgotadoException extends Exception {
         return cuposDisponibles;
     }
 
-    /**
-     * Devuelve el detalle formateado del curso y sus cupos disponibles.
-     *
-     * @return Cadena con el formato "Curso: <curso> | Cupos: <cuposDisponibles>".
-     */
     public String getDetalle() {
+        // Retorna el resumen compacto del curso sin cupos
         return "Curso: " + curso + " | Cupos: " + cuposDisponibles;
     }
 }
