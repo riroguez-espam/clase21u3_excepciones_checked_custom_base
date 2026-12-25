@@ -1,8 +1,12 @@
 public class RegistroInscripcion {
 
-    // TODO 2: Si cuposDisponibles <= 0, lanzar new CupoAgotadoException("No hay cupos disponibles", curso, cuposDisponibles).
-    // Si hay cupos, retornar "Inscripcion confirmada: " + estudiante + " en " + curso.
+    // todo 2: valida cupos disponibles y lanza CupoAgotadoException si no hay cupo
     public String inscribir(String estudiante, String curso, int cuposDisponibles) throws CupoAgotadoException {
-        return "PENDIENTE_REGISTRO";
+        // Rechaza la inscripcion cuando no existen cupos disponibles en el curso
+        if (cuposDisponibles <= 0) {
+            throw new CupoAgotadoException("No hay cupos disponibles", curso, cuposDisponibles);
+        }
+        // Confirma la inscripcion del estudiante al existir al menos un cupo
+        return "Inscripcion confirmada: " + estudiante + " en " + curso;
     }
 }
