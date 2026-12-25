@@ -1,9 +1,12 @@
 public class ValidadorCodigo {
 
-    // TODO 4: Validar que codigo no sea null, no este vacio y comience con "EST-" seguido de 3 digitos.
-    // Si no cumple, lanzar new CodigoEstudianteInvalidoException("Formato invalido (esperado EST-NNN)", codigo).
-    // Si cumple, retornar "Codigo valido: " + codigo.
+    // todo 4: valida el patron EST-NNN y lanza excepcion unchecked si el codigo es invalido
     public String validar(String codigo) {
-        return "PENDIENTE_VALIDADOR";
+        // Verifica que el codigo no sea nulo, no este vacio y cumpla el formato EST-NNN
+        if (codigo == null || codigo.isEmpty() || !codigo.matches("EST-\\d{3}")) {
+            throw new CodigoEstudianteInvalidoException("Formato invalido (esperado EST-NNN)", codigo);
+        }
+        // Retorna la confirmacion cuando el codigo cumple el formato requerido
+        return "Codigo valido: " + codigo;
     }
 }
